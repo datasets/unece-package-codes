@@ -1,6 +1,6 @@
 {
   "name": "unece-package-codes",
-  "title": "UNECE/CEFACT package codes",
+  "title": "Package Type Codes for International Trade",
   "licensces": [
     {
       "name": "ODC-PDDL-1.0",
@@ -8,7 +8,7 @@
       "title": "Open Data Commons Public Domain Dedication and License v1.0"
     }
   ],
-  "description": "Coded representations of the package type names used in International Trade (UNECE/CEFACT Trade Facilitation Recommendation No.21)",
+  "description": "Trade documents can name about 400 kinds of package, from glass ampoules to wooden barrels; intermediate bulk containers alone have 44 codes. The list gives each package type's two-character UN/CEFACT code with its name and, where set, a description and numeric code.",
   "version": "12.0.0",
   "sources": [
     {
@@ -53,5 +53,91 @@
   "collection": "reference-data",
   "has_solutions": [
     "logistics"
+  ],
+  "views": [
+    {
+      "name": "codes-by-package-family",
+      "title": "Intermediate bulk containers have 44 package codes, more than any other kind",
+      "resources": [
+        "data"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "isValid(datum.Name) && datum.Name !== '' && datum.Status !== 'X'"
+          },
+          {
+            "calculate": "trim(split(datum.Name, ',')[0])",
+            "as": "family"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "codes"
+              }
+            ],
+            "groupby": [
+              "family"
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "codes",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 10"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "family",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelLimit": 260
+            }
+          },
+          "x": {
+            "field": "codes",
+            "type": "quantitative",
+            "axis": {
+              "title": "Package codes",
+              "format": "d"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "family",
+              "type": "nominal",
+              "title": "Package type"
+            },
+            {
+              "field": "codes",
+              "type": "quantitative",
+              "title": "Codes"
+            }
+          ]
+        }
+      }
+    }
   ]
 }
