@@ -8,7 +8,7 @@
       "title": "Open Data Commons Public Domain Dedication and License v1.0"
     }
   ],
-  "description": "Trade documents can name about 400 kinds of package, from glass ampoules to wooden barrels; intermediate bulk containers alone have 44 codes. The list gives each package type's two-character UN/CEFACT code with its name and, where set, a description and numeric code.",
+  "description": "Trade documents can name about 400 kinds of package, from ampoules to wooden barrels; intermediate bulk containers alone have 44 codes. The list gives each package type's two-character UN/CEFACT code with its name and, where set, a description and numeric code.",
   "version": "12.0.0",
   "sources": [
     {
