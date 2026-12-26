@@ -8,6 +8,8 @@ Source of information is from the UNECE website: https://unece.org/trade/uncefac
 
 Requests for addition to the codes should be made to the Information Content Management Group (ICG) at cefact@unece.org
 
+Our copy has 406 codes. In December 2026 we checked it against [UN/CEFACT's online vocabulary](https://vocabulary.uncefact.org/PackageTypeCodeList), which lists the same codes except `SX` (Set), marked `X` (to be removed) here.
+
 ## License
 
 This data is made available under the Public Domain Dedication and License version v1.0 whose full text can be found at http://opendatacommons.org/licenses/pddl/ - See more at: http://opendatacommons.org/guide/#sthash.97PSVxmh.dpuf

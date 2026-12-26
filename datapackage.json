@@ -1,7 +1,7 @@
 {
   "name": "unece-package-codes",
   "title": "Package Type Codes for International Trade",
-  "licensces": [
+  "licenses": [
     {
       "name": "ODC-PDDL-1.0",
       "path": "http://opendatacommons.org/licenses/pddl/",
@@ -32,7 +32,7 @@
             "name": "Code",
             "type": "string",
             "description": "A 2 character alpha numeric code value agreed by the UN/CEFACT content management group",
-            "pattern": "[A-Z]{2}"
+            "pattern": "[0-9A-Z]{2}"
           },
           {
             "name": "Name",
