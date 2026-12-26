@@ -12,4 +12,4 @@ Our copy has 406 codes. In December 2026 we checked it against [UN/CEFACT's onli
 
 ## License
 
-This data is made available under the Public Domain Dedication and License version v1.0 whose full text can be found at http://opendatacommons.org/licenses/pddl/ - See more at: http://opendatacommons.org/guide/#sthash.97PSVxmh.dpuf
+This data is made available under the Public Domain Dedication and License version v1.0 whose full text can be found at http://opendatacommons.org/licenses/pddl/ - See more at: https://web.archive.org/web/20191118103217/https://www.opendatacommons.org/guide/ (archived)
