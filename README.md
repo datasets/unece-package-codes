@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/unece-package-codes"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Trade documents can name about 400 kinds of package, from ampoules to wooden barrels; intermediate bulk containers alone have 44 codes. The list gives each package type's two-character UN/CEFACT code with its name and, where set, a description and numeric code. The codes come from UNECE/CEFACT Trade Facilitation Recommendation No. 21.
+A coffin has an official package code, CJ, just as a crate and a keg do. Trade documents can name about 400 kinds of package. The list gives each package type's two-character UN/CEFACT code with its name and, where set, a description and numeric code. The codes come from UNECE/CEFACT Trade Facilitation Recommendation No. 21.
 
 ## Data
 
