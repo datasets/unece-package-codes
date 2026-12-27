@@ -56,6 +56,129 @@
   ],
   "views": [
     {
+      "name": "odd-packages",
+      "title": "Shipping a coffin? Its official package code is CJ",
+      "description": "A dozen of the stranger packages that trade documents have a code for.",
+      "resources": [
+        "data"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "indexof(['CJ', 'TC', 'HG', 'FI', 'SE', 'CC', 'MX', 'WB', 'BU', 'FO', 'TO', 'PJ'], datum.Code) >= 0"
+          },
+          {
+            "calculate": "indexof(['CJ', 'TC', 'HG', 'FI', 'SE', 'CC', 'MX', 'WB', 'BU', 'FO', 'TO', 'PJ'], datum.Code)",
+            "as": "i"
+          },
+          {
+            "calculate": "datum.i % 3",
+            "as": "col"
+          },
+          {
+            "calculate": "floor(datum.i / 3)",
+            "as": "row"
+          },
+          {
+            "calculate": "trim(datum.Name)",
+            "as": "nm"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rect",
+              "cornerRadius": 4,
+              "width": {
+                "band": 0.94
+              },
+              "height": {
+                "band": 0.9
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "col",
+                "type": "ordinal",
+                "axis": null
+              },
+              "y": {
+                "field": "row",
+                "type": "ordinal",
+                "axis": null
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.Code == 'CJ'",
+                  "value": "#f97316"
+                },
+                "value": "#f3f4f6"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "fontSize": 28,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "col",
+                "type": "ordinal",
+                "axis": null
+              },
+              "y": {
+                "field": "row",
+                "type": "ordinal",
+                "axis": null
+              },
+              "text": {
+                "field": "Code"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": 17,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "col",
+                "type": "ordinal",
+                "axis": null
+              },
+              "y": {
+                "field": "row",
+                "type": "ordinal",
+                "axis": null
+              },
+              "text": {
+                "field": "nm"
+              }
+            }
+          }
+        ],
+        "config": {
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          },
+          "view": {
+            "stroke": null
+          }
+        }
+      }
+    },
+    {
       "name": "codes-by-package-family",
       "title": "Intermediate bulk containers have 44 package codes, more than any other kind",
       "resources": [
